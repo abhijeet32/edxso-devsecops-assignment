@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local synthetic EDXSO generation job demo">
+  <title>EDXSO Generation Studio — Local Demo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">EDXSO · DEVSECOPS ASSESSMENT</p>
+      <h1>Generation Studio</h1>
+      <p class="muted">Local synthetic demo for authenticated asynchronous generation jobs.</p>
+    </header>
+    <section class="panel" aria-labelledby="auth-heading">
+      <h2 id="auth-heading">Demo authentication</h2>
+      <label for="token">Synthetic bearer token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="Paste a local demo token">
+      <p class="hint">The token stays in page memory and is not stored in browser storage.</p>
+    </section>
+    <section class="panel" aria-labelledby="generate-heading">
+      <h2 id="generate-heading">Create generation job</h2>
+      <label for="prompt">Prompt</label>
+      <textarea id="prompt" minlength="5" maxlength="2000" rows="4" placeholder="Describe a fictional product advertisement"></textarea>
+      <button id="generate" type="button">Generate</button>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel" aria-labelledby="job-heading">
+      <h2 id="job-heading">Job status</h2>
+      <p id="job-id" class="muted">No job submitted yet.</p>
+      <p id="job-status" class="status">—</p>
+    </section>
+    <footer>Assessment fixture · Do not use real customer data or production credentials.</footer>
+  </main>
+</body>
+</html>

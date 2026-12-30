@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+.coverage
+htmlcov/
+load-tests/results/*.json
+
+monitoring/prometheus/metrics-token

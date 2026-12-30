@@ -1,0 +1,52 @@
+groups:
+  - name: edxso-operational
+    rules:
+      - alert: APIHigh5xxRate
+        expr: sum(rate(edxso_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(edxso_http_requests_total[5m])), 0.001) > 0.05
+        for: 2m
+        labels: {severity: critical, category: operations}
+        annotations:
+          summary: API 5xx rate is above 5%
+          description: Investigate API logs using X-Request-ID and service health.
+      - alert: GenerationQueueBacklog
+        expr: edxso_generation_queue_depth > 25
+        for: 5m
+        labels: {severity: warning, category: operations}
+        annotations:
+          summary: Generation queue backlog is above 25
+          description: Check worker capacity, Redis health and generation duration.
+      - alert: FrontendApiConfigInvalid
+        expr: edxso_frontend_api_config_valid == 0
+        for: 1m
+        labels: {severity: critical, category: deployment}
+        annotations:
+          summary: Frontend bundle contains a localhost API origin
+          description: The browser may call its own device instead of the deployed API. Roll back the release and rebuild with same-origin or approved API configuration.
+      - alert: GenerationFailuresIncreasing
+        expr: edxso_generation_failed_jobs_5m > 3
+        for: 2m
+        labels: {severity: critical, category: operations}
+        annotations:
+          summary: More than three generations failed in five minutes
+          description: Review failed job IDs, worker logs and credit reconciliation before retrying.
+      - alert: NoGenerationWorker
+        expr: edxso_rq_workers < 1
+        for: 1m
+        labels: {severity: critical, category: operations}
+        annotations:
+          summary: No RQ worker is connected
+          description: Check worker container and Redis connectivity.
+      - alert: RepeatedAuthenticationFailures
+        expr: increase(edxso_auth_failures_total[5m]) > 20
+        for: 1m
+        labels: {severity: warning, category: security}
+        annotations:
+          summary: Repeated authentication failures detected
+          description: Review source IP and request logs; block abusive traffic at the edge.
+      - alert: ExcessiveRateLimitRejections
+        expr: increase(edxso_rate_limit_hits_total[5m]) > 30
+        for: 1m
+        labels: {severity: warning, category: security}
+        annotations:
+          summary: Abnormal request volume is being rate limited
+          description: Inspect user and source patterns; preserve logs before containment.

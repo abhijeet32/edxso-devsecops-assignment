@@ -1,0 +1,28 @@
+flowchart TB
+  subgraph Critical[Critical / high priority]
+    IDOR[Cross-user job access
+Mitigation: owner-scoped query + bearer identity]
+    LOCALHOST[Frontend localhost API URL
+Mitigation: bundle check + Prometheus alert]
+    SECRETS[Credential commit
+Mitigation: ignored env + Gitleaks]
+  end
+  subgraph Medium[Medium priority]
+    RATE[Automated request bursts
+Mitigation: Redis rate limit + alert]
+    METRICS[Metrics disclosure
+Mitigation: separate metrics token]
+    DBRLS[Missing database RLS
+Mitigation: runtime role; RLS remains planned]
+  end
+  subgraph Evidence[Evidence]
+    TESTS[Automated API security tests]
+    SCAN[CI secret / dependency / image scans]
+    DASH[Prometheus / Grafana dashboard]
+  end
+  IDOR --> TESTS
+  LOCALHOST --> DASH
+  SECRETS --> SCAN
+  RATE --> DASH
+  METRICS --> TESTS
+  DBRLS --> TESTS

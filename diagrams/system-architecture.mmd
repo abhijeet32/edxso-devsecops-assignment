@@ -1,0 +1,12 @@
+flowchart LR
+  U[Authenticated browser] --> EDGE[Edge WAF / bot controls]
+  EDGE --> API[FastAPI API + RBAC + validation]
+  API --> DB[(PostgreSQL)]
+  API --> REDIS[(Redis rate limit / queue)]
+  DB --> DISP[Outbox dispatcher]
+  DISP --> REDIS
+  REDIS --> WORKER[Generation worker]
+  WORKER --> DB
+  API --> PROM[Prometheus]
+  PROM --> GRAF[Grafana]
+  PROM --> ALERT[Alertmanager]

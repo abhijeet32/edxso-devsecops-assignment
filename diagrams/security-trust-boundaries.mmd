@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph Untrusted[Untrusted zone]
+    CLIENT[Browser / AI agent / scraper]
+  end
+  subgraph Edge[Edge boundary]
+    WAF[WAF + rate limits + bot signals]
+  end
+  subgraph App[Application trust boundary]
+    AUTH[Bearer authentication]
+    RBAC[Ownership authorization]
+    VALID[Input validation]
+    API[FastAPI]
+    WORKER[Private worker]
+  end
+  subgraph Data[Private data boundary]
+    DB[(PostgreSQL: users / jobs / outbox)]
+    REDIS[(Redis: queue / limiter)]
+  end
+  subgraph Observability[Security observability]
+    LOG[Structured logs]
+    MET[Prometheus metrics]
+    CI[CI dependency / secret / image scans]
+  end
+  CLIENT --> WAF --> AUTH --> RBAC --> VALID --> API
+  API --> DB
+  API --> REDIS --> WORKER --> DB
+  API --> LOG
+  API --> MET
+  CI -. release gate .-> API
